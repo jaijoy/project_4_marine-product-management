@@ -1,0 +1,118 @@
+{% extends 'Industry/industry_index.html' %}
+{% block body %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-info text-white text-center">
+                    <h5 class="mb-0">Edit Product Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/myapp/i_product_edit_POST/" enctype="multipart/form-data" >
+                        {% csrf_token %}
+
+                     {% if messages %}
+                          {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3" role="alert">
+                              {{ message }}
+
+                            </div>
+                          {% endfor %}
+                        {% endif %}
+                        <input type="hidden"  value="{{ data.id }}" name="id">
+                        <div class="mb-3">
+                            <label for="item_name" class="form-label">Item Name</label>
+                            <input type="text"
+                                   name="item_name"
+                                   value="{{data.name}}"
+                                   id="item_name"
+                                   class="form-control"
+                                   required
+                                   pattern="^[A-Za-z0-9\s]{3,50}$"
+                                   title="Item name should be 3–50 characters long and contain only letters, numbers, and spaces.">
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number"
+                                   name="price"
+                                   id="price"
+                                   class="form-control"
+                                    value="{{ data.price }}"
+                                   required
+                                   min="1"
+                                   max="1000000"
+                                   title="Enter a valid price between 1 and 1,000,000.">
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="photo" class="form-label">Photo</label>
+                            <input type="file"
+                                   name="photo"
+                                   id="photo"
+                                   class="form-control"
+                                   accept="image/*"
+                                   >
+                            <small>Current Photo</small>
+                            {% if data.image %}
+                                <img src="{{ data.image.url }}" width="200px" height="200px">
+                            {% endif %}
+                        </div>
+
+
+                       <div class="mb-3">
+                            <label for="details" class="form-label">Details</label>
+                            <input type="text"
+                                   name="details"
+                                   id="details"
+                                    value="{{ data.description }}"
+                                   class="form-control"
+                                   required
+                                    pattern="^[A-Za-z0-9\s.,'- ]{5,500}$"
+{#                                   pattern="^[A-Za-z0-9\s.,'-]{5,100}$"#}
+                                   title="Details should be 5–500 characters long and can include letters, numbers">
+                        </div>
+
+
+
+                        <div class="mb-3">
+                            <label for="CATEGORY" class="form-label">Category</label>
+                            <select  id="CATEGORY" class="form-select bg-white text-dark" name="category"   required>
+                                <option value="">Select a Category</option>
+                                {% for category in cat %}
+                                    <option value="{{ category.id }}" {% if category.category_name == data.category.category_name %} selected {% endif %}>{{ category.category_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                         <div class="mb-3">
+                            <label for="stock" class="form-label">Stock</label>
+                            <input type="number"
+                                   name="stock"
+                                   id="stock"
+                                   class="form-control"
+                                   required
+                                   value="{{ data.stock }}"
+                                   min="0"
+                                   max="100000"
+                                   title="Enter the stock quantity (0–100,000).">
+                        </div>
+
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-info">Edit Item</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

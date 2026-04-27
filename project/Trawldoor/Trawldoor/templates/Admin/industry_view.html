@@ -1,0 +1,638 @@
+{#{% extends 'admin/admin_index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5 d-flex justify-content-center">#}
+{#  <div class="col-md-8"> <!-- Reduced width -->#}
+{#    <h2 class="mb-4 text-center">Industry</h2>#}
+{#     {% if messages %}#}
+{#                {% for message in messages %}#}
+{#                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">#}
+{#                        {{ message }}#}
+{#                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            {% endif %}#}
+{#    <table id="registrationTable" class="table table-striped table-bordered shadow-sm rounded">#}
+{#      <thead class="table-dark text-center">#}
+{#        <tr>#}
+{#          <th>SI</th>#}
+{#          <th>Category </th>#}
+{#          <th>industry_name</th>#}
+{#          <th>Email</th>#}
+{#          <th>Phone</th>#}
+{#          <th>Address</th>#}
+{#          <th>Date</th>#}
+{#          <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{##}
+{#      <tbody class="text-center">#}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.industry_category.name }}</td>#}
+{#          <td>{{ i.industry_name }}</td>#}
+{#          <td>{{ i.email }}</td>#}
+{#          <td>{{ i.phone }}</td>#}
+{#          <td>{{ i.address }}</td>#}
+{#          <td>{{ i.date }}</td>#}
+{#          <td>#}
+{#            <a href="/myapp/industry_edit/{{ i.id }}#a" class="btn btn-success btn-sm mb-1">#}
+{#              <i class="bi bi-check-circle"></i> Edit#}
+{#            </a>#}
+{#            <a href="/myapp/industry_delete/{{ i.id }}" class="btn btn-danger btn-sm">#}
+{#              <i class="bi bi-x-circle"></i> Delete#}
+{#            </a>#}
+{#          </td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#</div>#}
+{##}
+{#<!-- Scripts -->#}
+{#<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{##}
+{#<script>#}
+{#  $(document).ready(function () {#}
+{#    $('#registrationTable').DataTable();#}
+{#  });#}
+{#</script>#}
+{##}
+{#{% endblock %}#}
+{% extends 'admin/admin_index.html' %}
+{% block body %}
+
+<style>
+    /* Modern Table Styling */
+    .industry-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px 15px 0 0;
+        padding: 1.5rem;
+        margin-bottom: 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .industry-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.2rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #f0f0f0;
+        height: 100%;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        border-color: #667eea;
+    }
+
+    .stats-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        border: none;
+        margin-top: 1.5rem;
+    }
+
+    .table thead th {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        border: none;
+        padding: 1rem 0.8rem;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .table tbody tr {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9ff;
+        transform: scale(1.002);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .table tbody td {
+        padding: 1rem 0.8rem;
+        vertical-align: middle;
+        color: #4a5568;
+        font-size: 0.9rem;
+    }
+
+    .badge-category {
+        background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+        color: #667eea;
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        border: 1px solid #667eea40;
+        display: inline-block;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .btn-action i {
+        font-size: 0.9rem;
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        color: white;
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        color: white;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        padding: 0.7rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #f8f9ff;
+        border-radius: 15px;
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #667eea40;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h4 {
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #718096;
+        margin-bottom: 2rem;
+    }
+
+    /* Alert styling */
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #10b98120 0%, #05966920 100%);
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-danger {
+        background: linear-gradient(135deg, #ef444420 0%, #dc262620 100%);
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .alert-warning {
+        background: linear-gradient(135deg, #f59e0b20 0%, #d9770620 100%);
+        color: #92400e;
+        border-left: 4px solid #f59e0b;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #3b82f620 0%, #2563eb20 100%);
+        color: #1e40af;
+        border-left: 4px solid #3b82f6;
+    }
+
+    /* DataTables customization */
+    .dataTables_wrapper {
+        padding: 1rem;
+    }
+
+    .dataTables_wrapper .dataTables_length select,
+    .dataTables_wrapper .dataTables_filter input {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .dataTables_wrapper .dataTables_length select:focus,
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        border-radius: 8px;
+        margin: 0 3px;
+        padding: 0.4rem 0.8rem !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        border: none !important;
+        color: white !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        border: none !important;
+        color: white !important;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        color: #64748b;
+        font-size: 0.9rem;
+        padding: 1rem 0;
+    }
+
+    /* Tooltip for long content */
+    .truncate-text {
+        max-width: 200px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+
+    .truncate-text:hover {
+        white-space: normal;
+        word-wrap: break-word;
+        background-color: #f8f9ff;
+        padding: 5px;
+        border-radius: 5px;
+        position: absolute;
+        z-index: 1000;
+        max-width: 300px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+        .table thead th {
+            font-size: 0.75rem;
+        }
+
+        .table tbody td {
+            font-size: 0.85rem;
+        }
+
+        .btn-action {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.75rem;
+        }
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <!-- Breadcrumb Navigation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb bg-white p-3 rounded-3 shadow-sm">
+                    <li class="breadcrumb-item">
+                        <a href="/myapp/admin_index/" class="text-decoration-none">
+                            <i class="bi bi-house-door me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Industries</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Page Header with Stats -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="industry-header text-white">
+                <div class="d-flex justify-content-between align-items-center position-relative">
+                    <div>
+                        <h2 class="mb-1 fw-bold">
+                            <i class="bi bi-building me-2"></i>Industry Management
+                        </h2>
+                        <p class="mb-0 opacity-75">Manage and organize all industry entries</p>
+                    </div>
+                    <a href="/myapp/industry_add/#a" class="btn-add">
+                        <i class="bi bi-plus-circle"></i>
+                        Add New Industry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="row mb-4">
+            <div class="col-12">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% elif message.tags == 'error' %}bi-exclamation-triangle-fill{% elif message.tags == 'warning' %}bi-exclamation-circle-fill{% else %}bi-info-circle-fill{% endif %} fs-5"></i>
+                        <span class="flex-grow-1">{{ message }}</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Main Table Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="table-container">
+                <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-table text-primary fs-4 me-2"></i>
+                        <h5 class="mb-0 fw-semibold">Industries List</h5>
+                        <span class="badge-category ms-3">{{ data|length }} items</span>
+                    </div>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+                            <i class="bi bi-printer"></i>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="exportToExcel()">
+                            <i class="bi bi-file-spreadsheet"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3">
+                    {% if data %}
+                    <table id="industryTable" class="table table-hover" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Category</th>
+                                <th>Industry Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td><span class="fw-bold">{{ forloop.counter }}</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-primary bg-opacity-10 p-2 me-2">
+                                            <i class="bi bi-tag text-primary"></i>
+                                        </div>
+                                        <span class="badge-category">{{ i.industry_category.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-building text-success me-2"></i>
+                                        <span class="fw-semibold">{{ i.industry_name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-envelope text-info me-2"></i>
+                                        <span>{{ i.email }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-telephone text-warning me-2"></i>
+                                        <span>{{ i.phone }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-geo-alt text-danger me-2"></i>
+                                        <span class="truncate-text" title="{{ i.address }}">{{ i.address }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-calendar text-secondary me-2"></i>
+                                        <span>{{ i.date }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="/myapp/industry_edit/{{ i.id }}#a" class="btn-action btn-edit" title="Edit Industry">
+                                            <i class="bi bi-pencil-square"></i>
+                                            <span>Edit</span>
+                                        </a>
+                                        <a href="/myapp/industry_delete/{{ i.id }}"
+                                           class="btn-action btn-delete"
+                                           title="Delete Industry"
+                                           onclick="return confirm('Are you sure you want to delete this industry? This action cannot be undone.')">
+                                            <i class="bi bi-trash3"></i>
+                                            <span>Delete</span>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-building"></i>
+                        <h4>No Industries Found</h4>
+                        <p>Get started by creating your first industry entry</p>
+                        <a href="/myapp/industry_add/#a" class="btn-add">
+                            <i class="bi bi-plus-circle"></i>
+                            Add New Industry
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<script>
+  $(document).ready(function () {
+      $('#industryTable').DataTable({
+          pageLength: 10,
+          lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+          order: [[0, 'asc']],
+          language: {
+              search: "_INPUT_",
+              searchPlaceholder: "🔍 Search industries...",
+              lengthMenu: "Show _MENU_ entries",
+              info: "Showing _START_ to _END_ of _TOTAL_ industries",
+              infoEmpty: "Showing 0 to 0 of 0 industries",
+              infoFiltered: "(filtered from _MAX_ total industries)",
+              zeroRecords: "No matching industries found",
+              paginate: {
+                  first: "First",
+                  last: "Last",
+                  next: "Next",
+                  previous: "Previous"
+              }
+          },
+          columnDefs: [
+              { orderable: false, targets: [7] } // Disable ordering on actions column
+          ]
+      });
+  });
+
+  function exportToExcel() {
+      // Simple CSV export
+      let csv = [];
+      let rows = document.querySelectorAll("#industryTable tr");
+
+      for (let i = 0; i < rows.length; i++) {
+          let row = [], cols = rows[i].querySelectorAll("td, th");
+
+          for (let j = 0; j < cols.length; j++) {
+              // Clean the text content (remove HTML and extra spaces)
+              let text = cols[j].innerText.replace(/,/g, '').replace(/\n/g, ' ').trim();
+              row.push('"' + text + '"');
+          }
+
+          if (row.length > 0 && row.join(',').replace(/"/g, '').trim() !== '') {
+              csv.push(row.join(','));
+          }
+      }
+
+      if (csv.length > 0) {
+          let csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
+          let downloadLink = document.createElement("a");
+          downloadLink.download = "industries_list.csv";
+          downloadLink.href = window.URL.createObjectURL(csvFile);
+          downloadLink.style.display = "none";
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          document.body.removeChild(downloadLink);
+
+          // Show success message
+          const alert = document.createElement('div');
+          alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3';
+          alert.style.zIndex = '9999';
+          alert.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Export successful! File downloaded.';
+          document.body.appendChild(alert);
+          setTimeout(() => alert.remove(), 3000);
+      }
+  }
+</script>
+
+{% endblock %}

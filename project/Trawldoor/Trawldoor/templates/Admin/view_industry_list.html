@@ -1,0 +1,64 @@
+{% extends 'admin/admin_index.html' %}
+{% block body %}
+
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="col-md-8"> <!-- Reduced width -->
+    <h2 class="mb-4 text-center">Industry</h2>
+     {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+    <table id="registrationTable" class="table table-striped table-bordered shadow-sm rounded">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>SI</th>
+          <th>Category </th>
+          <th>industry_name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody class="text-center">
+        {% for i in data %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.industry_category.name }}</td>
+          <td>{{ i.industry_name }}</td>
+          <td>{{ i.email }}</td>
+          <td>{{ i.phone }}</td>
+          <td>{{ i.address }}</td>
+          <td>{{ i.date }}</td>
+          <td>
+            <a href="/myapp/view_orders/{{ i.id }}#a" class="btn btn-success btn-sm mb-1">
+              <i class="bi bi-check-circle"></i> VIEW ALL ORDER DETAILS
+            </a>
+
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    $('#registrationTable').DataTable();
+  });
+</script>
+
+{% endblock %}
+

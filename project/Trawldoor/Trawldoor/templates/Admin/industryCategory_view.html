@@ -1,0 +1,475 @@
+{#{% extends 'admin/admin_index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5 d-flex justify-content-center">#}
+{#  <div class="col-md-8"> <!-- Reduced width -->#}
+{#    <h2 class="mb-4 text-center">Industry Category</h2>#}
+{#       {% if messages %}#}
+{#                {% for message in messages %}#}
+{#                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">#}
+{#                        {{ message }}#}
+{#                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            {% endif %}#}
+{#    <table id="registrationTable" class="table table-striped table-bordered shadow-sm rounded">#}
+{#      <thead class="table-dark text-center">#}
+{#        <tr>#}
+{#          <th>SI</th>#}
+{#          <th>Category Name</th>#}
+{#          <th>Discription</th>#}
+{#          <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{##}
+{#      <tbody class="text-center">#}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.name }}</td>#}
+{#          <td>{{ i.description }}</td>#}
+{#          <td>#}
+{#            <a href="/myapp/industryCategory_edit/{{ i.id }}#a" class="btn btn-success btn-sm mb-1">#}
+{#              <i class="bi bi-check-circle"></i> Edit#}
+{#            </a>#}
+{#            <a href="/myapp/industryCategory_delete/{{ i.id }}" class="btn btn-danger btn-sm">#}
+{#              <i class="bi bi-x-circle"></i> Delete#}
+{#            </a>#}
+{#          </td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#</div>#}
+{##}
+{#<!-- Scripts -->#}
+{#<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{##}
+{#<script>#}
+{#  $(document).ready(function () {#}
+{#    $('#registrationTable').DataTable();#}
+{#  });#}
+{#</script>#}
+{##}
+{#{% endblock %}#}
+
+
+{% extends 'admin/admin_index.html' %}
+{% block body %}
+
+<style>
+    /* Modern Table Styling */
+    .category-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px 15px 0 0;
+        padding: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #f0f0f0;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        border-color: #667eea;
+    }
+
+    .stats-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        border: none;
+    }
+
+    .table thead th {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        border: none;
+        padding: 1rem;
+    }
+
+    .table tbody tr {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9ff;
+        transform: scale(1.01);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .table tbody td {
+        padding: 1rem;
+        vertical-align: middle;
+        color: #4a5568;
+        font-size: 0.95rem;
+    }
+
+    .badge-category {
+        background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+        color: #667eea;
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        border: 1px solid #667eea40;
+        display: inline-block;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .btn-action {
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-action i {
+        font-size: 1rem;
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        color: white;
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        color: white;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #f8f9ff;
+        border-radius: 15px;
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #667eea40;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h4 {
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #718096;
+        margin-bottom: 2rem;
+    }
+
+    /* Alert styling */
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #10b98120 0%, #05966920 100%);
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-danger {
+        background: linear-gradient(135deg, #ef444420 0%, #dc262620 100%);
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .alert-warning {
+        background: linear-gradient(135deg, #f59e0b20 0%, #d9770620 100%);
+        color: #92400e;
+        border-left: 4px solid #f59e0b;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #3b82f620 0%, #2563eb20 100%);
+        color: #1e40af;
+        border-left: 4px solid #3b82f6;
+    }
+
+    /* DataTables customization */
+    .dataTables_wrapper .dataTables_length select,
+    .dataTables_wrapper .dataTables_filter input {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .dataTables_wrapper .dataTables_length select:focus,
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        border-radius: 8px;
+        margin: 0 3px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white !important;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <!-- Page Header with Stats -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="category-header text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="mb-1 fw-bold">Industry Categories</h2>
+                        <p class="mb-0 opacity-75">Manage and organize your industry categories</p>
+                    </div>
+                    <a href="/myapp/industryCategory_add/#a" class="btn-add">
+                        <i class="bi bi-plus-circle"></i>
+                        Add New Category
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="row mb-4">
+            <div class="col-12">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% elif message.tags == 'error' %}bi-exclamation-triangle-fill{% elif message.tags == 'warning' %}bi-exclamation-circle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+                        <span class="flex-grow-1">{{ message }}</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Main Table Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="table-container">
+                <div class="p-3 bg-light border-bottom">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-table text-primary fs-4 me-2"></i>
+                        <h5 class="mb-0 fw-semibold">Categories List</h5>
+                        <span class="badge-category ms-3">{{ data|length }} items</span>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    {% if data %}
+                    <table id="categoryTable" class="table table-hover" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td><span class="fw-bold">{{ forloop.counter }}</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-primary bg-opacity-10 p-2 me-2">
+                                            <i class="bi bi-tag text-primary"></i>
+                                        </div>
+                                        <span class="fw-semibold">{{ i.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="description-cell" style="max-width: 300px;">
+                                        <p class="mb-0 text-truncate">{{ i.description }}</p>
+                                        {% if i.description|length > 50 %}
+                                            <small class="text-muted">{{ i.description|length }} characters</small>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="/myapp/industryCategory_edit/{{ i.id }}#a" class="btn-action btn-edit" title="Edit Category">
+                                            <i class="bi bi-pencil-square"></i>
+                                            <span>Edit</span>
+                                        </a>
+                                        <a href="/myapp/industryCategory_delete/{{ i.id }}"
+                                           class="btn-action btn-delete"
+                                           title="Delete Category"
+                                           onclick="return confirm('Are you sure you want to delete this category? This action cannot be undone.')">
+                                            <i class="bi bi-trash3"></i>
+                                            <span>Delete</span>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-folder-plus"></i>
+                        <h4>No Categories Found</h4>
+                        <p>Get started by creating your first industry category</p>
+                        <a href="/myapp/industryCategory_add/#a" class="btn-add">
+                            <i class="bi bi-plus-circle"></i>
+                            Add New Category
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Footer -->
+    {% if data %}
+    <div class="row mt-4">
+        <div class="col-12">
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+      $('#categoryTable').DataTable({
+          pageLength: 10,
+          lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+          order: [[0, 'asc']],
+          language: {
+              search: "_INPUT_",
+              searchPlaceholder: "🔍 Search categories...",
+              lengthMenu: "Show _MENU_ entries",
+              info: "Showing _START_ to _END_ of _TOTAL_ categories",
+              infoEmpty: "Showing 0 to 0 of 0 categories",
+              infoFiltered: "(filtered from _MAX_ total categories)",
+              zeroRecords: "No matching categories found",
+          }
+      });
+  });
+
+  function exportToExcel() {
+      // Simple CSV export
+      let csv = [];
+      let rows = document.querySelectorAll("table tr");
+
+      for (let i = 0; i < rows.length; i++) {
+          let row = [], cols = rows[i].querySelectorAll("td, th");
+
+          for (let j = 0; j < cols.length; j++) {
+              // Clean the text content
+              let text = cols[j].innerText.replace(/,/g, '').replace(/\n/g, ' ');
+              row.push('"' + text + '"');
+          }
+
+          csv.push(row.join(','));
+      }
+
+      let csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
+      let downloadLink = document.createElement("a");
+      downloadLink.download = "industry_categories.csv";
+      downloadLink.href = window.URL.createObjectURL(csvFile);
+      downloadLink.style.display = "none";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+  }
+</script>
+
+<!-- Bootstrap Icons (if not already included) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

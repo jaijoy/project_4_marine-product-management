@@ -1,0 +1,42 @@
+{% extends 'admin/admin_index.html' %}
+{% block body %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-info text-white text-center">
+                    <h5 class="mb-0">Industry Category</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/myapp/list_industry/#a" enctype="multipart/form-data" >
+                        {% csrf_token %}
+
+
+                        <div class="mb-3">
+                            <label for="CATEGORY" class="form-label ">Category</label>
+                            <select  id="CATEGORY"    class="form-select" name="category"   required>
+                                <option value="" name="category">Select a Category</option>
+                                {% for category in data %}
+                                    <option value="{{ category.id }}">{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+
+
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-info">Next </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,92 @@
+{% extends 'Industry/industry_index.html' %}
+{% block body %}
+
+<div class="container mt-5">
+    <h3 class="text-center text-primary mb-4">Product Reviews</h3>
+
+    <table id="registrationTable" class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>SI</th>
+                <th>User Name</th>
+                <th>User Email</th>
+                <th>User Photo</th>
+                <th>Product Name</th>
+                <th>Review</th>
+                <th>Rating</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>{{ i.user.name }}</td>
+                    <td>{{ i.user.email }}</td>
+
+                    <td>
+                        <img src="{{ i.user.photo.url }}"
+                             alt="User Photo"
+                             width="60"
+                             height="60"
+                             style="border-radius: 8px;">
+                    </td>
+                    <td>{{ i.product.name }}</td>
+
+                    <td>{{ i.comment }}</td>
+
+                    <!-- Star Ratings -->
+                    <td>
+                        <div class="rating" title="{{ i.rating }}">
+                            {% with Rating=i.rating|floatformat:0 %}
+                                {% for n in "12345"|make_list %}
+                                    {% if forloop.counter <= Rating|add:0 %}
+                                        <span class="star">★</span>
+                                    {% else %}
+                                        <span class="star-gray">★</span>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endwith %}
+                        </div>
+                    </td>
+
+                    <!-- Missing date column added -->
+                    <td>{{ i.date }}</td>
+
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .star {
+        color: gold;
+        font-size: 20px;
+    }
+    .star-gray {
+        color: lightgray;
+        font-size: 20px;
+    }
+    .rating {
+        white-space: nowrap;
+    }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#registrationTable').DataTable();
+    });
+</script>
+
+{% endblock %}
+{#def i_product_review(request):#}
+{#    i=industry_Tbl.objects.get(LOGIN=request.user)#}
+{#    p=MarineProduct.objects.filter(industry=i,)#}
+{#    data = Review.objects.filter(product__in=p)#}
+{#    return render(request, 'Industry/product_review.html' ,{'data':data})#}

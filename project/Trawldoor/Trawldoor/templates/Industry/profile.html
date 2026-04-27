@@ -1,0 +1,78 @@
+{% extends 'Industry/industry_index.html' %}
+{% block body %}
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-primary text-white text-center py-4">
+          <i class="bi bi-building-fill fs-1 mb-2"></i>
+          <h3 class="fw-bold mb-1">{{ data.industry_name|upper }}</h3>
+          <p class="mb-0 text-white-50">{{ data.industry_category.name }}</p>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4 p-md-5">
+
+          <h5 class="fw-bold text-primary border-bottom pb-2 mb-4">
+            Profile Details
+          </h5>
+
+          <!-- Email -->
+          <div class="d-flex align-items-center mb-4">
+            <i class="bi bi-envelope-fill fs-4 text-primary me-3"></i>
+            <div>
+              <small class="text-muted">Email Address</small>
+              <p class="fw-semibold mb-0">{{ data.email }}</p>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="d-flex align-items-center mb-4">
+            <i class="bi bi-telephone-fill fs-4 text-success me-3"></i>
+            <div>
+              <small class="text-muted">Phone Number</small>
+              <p class="fw-semibold mb-0">{{ data.phone }}</p>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="d-flex align-items-start mb-4">
+            <i class="bi bi-geo-alt-fill fs-4 text-warning me-3 mt-1"></i>
+            <div>
+              <small class="text-muted">Registered Address</small>
+              <p class="mb-0">{{ data.address }}</p>
+            </div>
+          </div>
+
+          <!-- Date -->
+          <div class="d-flex align-items-center">
+            <i class="bi bi-calendar-event-fill fs-4 text-danger me-3"></i>
+            <div>
+              <small class="text-muted">Registration Date</small>
+              <p class="mb-0">{{ data.date|date:"d M Y" }}</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer bg-light border-0 d-flex justify-content-end gap-3 py-3">
+          <a href="/myapp/i_changepassword/#a" class="btn btn-primary px-4">
+            <i class="bi bi-key-fill me-1"></i> Change Password
+          </a>
+          <a href="/myapp/industry_index/" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
